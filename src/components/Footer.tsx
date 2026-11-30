@@ -15,7 +15,7 @@ const socialIcons: Record<number, React.ReactNode> = {
 const Footer = () => {
   return (
     <footer
-      className="relative w-full overflow-hidden pt-20 pb-10"
+      className="relative w-full overflow-hidden pt-10 pb-10 md:pt-20"
       id="contact"
     >
       {/* background grid */}
@@ -45,12 +45,12 @@ const Footer = () => {
         </a>
       </div>
 
-      <div className="relative z-10 mt-16 flex flex-col items-center justify-between md:flex-row">
-        <p className="text-sm font-light md:text-base md:font-normal">
+      <div className="relative z-10 mt-16 flex flex-col items-center justify-between gap-6 px-5 pb-16 md:flex-row md:gap-0 md:px-10 md:pb-0">
+        <p className="text-center text-sm font-light md:text-left md:text-base md:font-normal">
           Copyright © <Year /> Rana Ahmed
         </p>
 
-        <div className="flex items-center gap-6 md:gap-3">
+        <div className="flex items-center gap-4 md:gap-3">
           {socialMedia.map((info) => (
             <a
               key={info.id}

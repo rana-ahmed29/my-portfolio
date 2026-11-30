@@ -6,12 +6,12 @@ import { Button } from "./ui/MovingBorders";
 
 const Experience = () => {
   return (
-    <section id="experience" className="w-full py-20">
+    <section id="experience" className="w-full py-10 md:py-20">
       <h1 className="heading">
         My <span className="text-purple">work experience</span>
       </h1>
 
-      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-6 md:mt-12 md:grid-cols-2">
         {workExperience.map((card) => (
           <Button
             as="div"

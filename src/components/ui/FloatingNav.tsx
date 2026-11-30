@@ -35,21 +35,25 @@ export const FloatingNav = ({
         animate={{ y: visible ? 0 : -100, opacity: visible ? 1 : 0 }}
         transition={{ duration: 0.2 }}
         className={cn(
-          "fixed inset-x-0 top-6 z-500 mx-auto flex w-fit items-center justify-center gap-6 rounded-2xl border border-white/10 bg-black-200 px-8 py-5 backdrop-blur-md md:gap-8",
+          "fixed inset-x-0 top-4 z-500 mx-auto flex w-fit max-w-[calc(100vw-1.5rem)] items-center justify-center gap-4 rounded-2xl border border-white/10 bg-black-200 px-5 py-3 backdrop-blur-md md:top-6 md:max-w-none md:gap-8 md:px-8 md:py-5",
           className,
         )}
       >
-        <Link href="#" className="text-base font-bold text-purple md:text-lg">
+        {/* Name + divider: hidden on mobile, visible from md up */}
+        <Link
+          href="#"
+          className="hidden text-lg font-bold text-purple md:block"
+        >
           Rana Ahmed
         </Link>
 
-        <span className="h-5 w-px bg-white/20" />
+        <span className="hidden h-5 w-px bg-white/20 md:block" />
 
         {navItems.map((item) => (
           <Link
             key={item.name}
             href={item.link}
-            className="text-sm font-medium text-white transition hover:text-purple md:text-base"
+            className="text-sm font-medium whitespace-nowrap text-white transition hover:text-purple md:text-base"
           >
             {item.name}
           </Link>

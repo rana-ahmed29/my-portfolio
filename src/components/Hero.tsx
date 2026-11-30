@@ -26,7 +26,7 @@ const socials = [
 
 const Hero = () => {
   return (
-    <div className="relative w-full overflow-hidden pb-20 pt-24">
+    <div className="relative w-full overflow-hidden pb-10 pt-24 md:pb-20">
       {/* Grid Background (bottom layer) */}
       <div className="absolute inset-0 z-0 h-full w-full bg-black-100">
         {/* Grid Lines */}
@@ -49,7 +49,7 @@ const Hero = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 my-20 flex justify-center px-5 sm:px-10">
+      <div className="relative z-10 my-10 flex justify-center px-5 sm:px-10 md:my-20">
         <div className="flex max-w-[89vw] flex-col items-center text-center md:max-w-2xl lg:max-w-3xl">
           <p className="max-w-80 text-center text-xs uppercase tracking-widest text-blue-100">
             Dynamic Web Magic with Next.js

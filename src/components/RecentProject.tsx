@@ -16,16 +16,16 @@ const getHost = (url: string) => {
 
 const RecentProjects = () => {
   return (
-    <section id="projects" className="py-20">
+    <section id="projects" className="py-10 md:py-20">
       <h1 className="heading">
         A small selection of{" "}
         <span className="text-purple">recent projects</span>
       </h1>
 
-      <div className="mt-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-8">
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 md:mt-10 md:gap-y-8">
         {projects.map((item) => (
           <div
-            className="flex h-[25rem] w-[80vw] items-center justify-center sm:w-[36rem] lg:min-h-[36rem]"
+            className="flex h-[22rem] w-[80vw] items-center justify-center sm:h-[25rem] sm:w-[36rem] lg:min-h-[36rem]"
             key={item.id}
           >
             <PinContainer title={getHost(item.link)} href={item.link}>
