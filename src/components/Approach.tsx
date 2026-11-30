@@ -4,6 +4,11 @@ import { AnimatePresence, motion } from "motion/react";
 
 import { CanvasRevealEffect } from "./ui/CanvasRevealEffect";
 
+// true only on devices with a real mouse (desktop/laptop).
+// Checked at event time, so no state or effect is needed.
+const hasHover = () =>
+  typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches;
+
 // Stops a WebGL failure from crashing the whole page.
 // If the canvas fails, it shows a plain colored background instead.
 class CanvasBoundary extends React.Component<
@@ -99,20 +104,14 @@ const Card = ({
   fallbackClassName?: string;
 }) => {
   const [hovered, setHovered] = React.useState(false);
-  const [canHover, setCanHover] = React.useState(false);
-
-  // true only on devices with a real mouse (desktop/laptop)
-  React.useEffect(() => {
-    setCanHover(window.matchMedia("(hover: hover)").matches);
-  }, []);
 
   return (
     <div
       data-active={hovered}
-      onMouseEnter={() => canHover && setHovered(true)}
-      onMouseLeave={() => canHover && setHovered(false)}
-      onClick={() => !canHover && setHovered((v) => !v)}
-      className="group/canvas-card relative mx-auto flex w-full max-w-sm items-center justify-center rounded-3xl border border-white/20 p-4 lg:h-140"
+      onMouseEnter={() => hasHover() && setHovered(true)}
+      onMouseLeave={() => hasHover() && setHovered(false)}
+      onClick={() => !hasHover() && setHovered((v) => !v)}
+      className="group/canvas-card relative mx-auto flex min-h-[24rem] w-full max-w-sm items-center justify-center rounded-3xl border border-white/20 p-6 lg:h-140"
       style={{ background: "rgb(4,7,29)" }}
     >
       <Icon className="absolute -top-3 -left-3 h-10 w-10 text-white opacity-30" />
