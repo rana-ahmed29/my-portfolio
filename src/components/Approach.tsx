@@ -4,6 +4,22 @@ import { AnimatePresence, motion } from "motion/react";
 
 import { CanvasRevealEffect } from "./ui/CanvasRevealEffect";
 
+// Stops a WebGL failure from crashing the whole page
+class CanvasBoundary extends React.Component<
+  { children: React.ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
 const Approach = () => {
   return (
     <section className="w-full py-10 md:py-20">
@@ -66,10 +82,19 @@ const Card = ({
   des: string;
 }) => {
   const [hovered, setHovered] = React.useState(false);
+  const [canHover, setCanHover] = React.useState(false);
+
+  // true only on devices with a real mouse (desktop/laptop)
+  React.useEffect(() => {
+    setCanHover(window.matchMedia("(hover: hover)").matches);
+  }, []);
+
   return (
     <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      data-active={hovered}
+      onMouseEnter={() => canHover && setHovered(true)}
+      onMouseLeave={() => canHover && setHovered(false)}
+      onClick={() => !canHover && setHovered((v) => !v)}
       className="group/canvas-card relative mx-auto flex w-full max-w-sm items-center justify-center rounded-3xl border border-white/20 p-4 lg:h-140"
       style={{ background: "rgb(4,7,29)" }}
     >
@@ -78,28 +103,29 @@ const Card = ({
       <Icon className="absolute -top-3 -right-3 h-10 w-10 text-white opacity-30" />
       <Icon className="absolute -right-3 -bottom-3 h-10 w-10 text-white opacity-30" />
 
+      {/* Canvas only on desktop with a mouse */}
       <AnimatePresence>
-        {hovered && (
+        {hovered && canHover && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="absolute inset-0 h-full w-full"
           >
-            {children}
+            <CanvasBoundary>{children}</CanvasBoundary>
           </motion.div>
         )}
       </AnimatePresence>
 
       <div className="relative z-20 px-10">
-        <div className="absolute top-1/2 left-1/2 mx-auto flex min-w-40 -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center transition duration-200 group-hover/canvas-card:-translate-y-4 group-hover/canvas-card:opacity-0">
+        <div className="absolute top-1/2 left-1/2 mx-auto flex min-w-40 -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center transition duration-200 group-hover/canvas-card:-translate-y-4 group-hover/canvas-card:opacity-0 group-data-[active=true]/canvas-card:-translate-y-4 group-data-[active=true]/canvas-card:opacity-0">
           {icon}
         </div>
-        <h2 className="relative z-10 mt-4 text-center text-3xl font-bold text-white opacity-0 transition duration-200 group-hover/canvas-card:-translate-y-2 group-hover/canvas-card:opacity-100">
+        <h2 className="relative z-10 mt-4 text-center text-3xl font-bold text-white opacity-0 transition duration-200 group-hover/canvas-card:-translate-y-2 group-hover/canvas-card:opacity-100 group-data-[active=true]/canvas-card:-translate-y-2 group-data-[active=true]/canvas-card:opacity-100">
           {title}
         </h2>
         <p
-          className="relative z-10 mt-4 text-center text-sm opacity-0 transition duration-200 group-hover/canvas-card:-translate-y-2 group-hover/canvas-card:opacity-100"
+          className="relative z-10 mt-4 text-center text-sm opacity-0 transition duration-200 group-hover/canvas-card:-translate-y-2 group-hover/canvas-card:opacity-100 group-data-[active=true]/canvas-card:-translate-y-2 group-data-[active=true]/canvas-card:opacity-100"
           style={{ color: "#E4ECFF" }}
         >
           {des}
