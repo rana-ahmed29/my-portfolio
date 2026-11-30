@@ -4,9 +4,10 @@ import { AnimatePresence, motion } from "motion/react";
 
 import { CanvasRevealEffect } from "./ui/CanvasRevealEffect";
 
-// Stops a WebGL failure from crashing the whole page
+// Stops a WebGL failure from crashing the whole page.
+// If the canvas fails, it shows a plain colored background instead.
 class CanvasBoundary extends React.Component<
-  { children: React.ReactNode },
+  { children: React.ReactNode; fallbackClassName?: string },
   { failed: boolean }
 > {
   state = { failed: false };
@@ -15,8 +16,19 @@ class CanvasBoundary extends React.Component<
     return { failed: true };
   }
 
+  componentDidCatch(error: unknown) {
+    console.error("Canvas failed:", error);
+  }
+
   render() {
-    return this.state.failed ? null : this.props.children;
+    if (this.state.failed) {
+      return (
+        <div
+          className={`h-full w-full rounded-3xl ${this.props.fallbackClassName ?? ""}`}
+        />
+      );
+    }
+    return this.props.children;
   }
 }
 
@@ -31,6 +43,7 @@ const Approach = () => {
           title="Planning & Strategy"
           icon={<AceternityIcon order="Phase 1" />}
           des="We'll define your website's goals, audience and key features together, then agree on the structure, navigation and content before any code is written."
+          fallbackClassName="bg-emerald-900"
         >
           <CanvasRevealEffect
             animationSpeed={5.1}
@@ -41,6 +54,7 @@ const Approach = () => {
           title="Design & Development"
           icon={<AceternityIcon order="Phase 2" />}
           des="I turn the plan into a clean, responsive interface with React, Next.js or WordPress, and I keep you updated at every step."
+          fallbackClassName="bg-pink-900"
         >
           <CanvasRevealEffect
             animationSpeed={3}
@@ -56,6 +70,7 @@ const Approach = () => {
           title="Testing & Launch"
           icon={<AceternityIcon order="Phase 3" />}
           des="I test on all screen sizes, fix details, then launch your site and make sure you can manage it easily afterwards."
+          fallbackClassName="bg-sky-600"
         >
           <CanvasRevealEffect
             animationSpeed={3}
@@ -75,11 +90,13 @@ const Card = ({
   icon,
   children,
   des,
+  fallbackClassName,
 }: {
   title: string;
   icon: React.ReactNode;
   children?: React.ReactNode;
   des: string;
+  fallbackClassName?: string;
 }) => {
   const [hovered, setHovered] = React.useState(false);
   const [canHover, setCanHover] = React.useState(false);
@@ -103,16 +120,17 @@ const Card = ({
       <Icon className="absolute -top-3 -right-3 h-10 w-10 text-white opacity-30" />
       <Icon className="absolute -right-3 -bottom-3 h-10 w-10 text-white opacity-30" />
 
-      {/* Canvas only on desktop with a mouse */}
       <AnimatePresence>
-        {hovered && canHover && (
+        {hovered && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="absolute inset-0 h-full w-full"
           >
-            <CanvasBoundary>{children}</CanvasBoundary>
+            <CanvasBoundary fallbackClassName={fallbackClassName}>
+              {children}
+            </CanvasBoundary>
           </motion.div>
         )}
       </AnimatePresence>
