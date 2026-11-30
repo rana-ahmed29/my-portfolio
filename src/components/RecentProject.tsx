@@ -22,10 +22,10 @@ const RecentProjects = () => {
         <span className="text-purple">recent projects</span>
       </h1>
 
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 md:mt-10 md:gap-y-8">
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 md:mt-10">
         {projects.map((item) => (
           <div
-            className="flex h-[22rem] w-[80vw] items-center justify-center sm:h-[25rem] sm:w-[36rem] lg:min-h-[36rem]"
+            className="flex h-[23rem] w-[80vw] items-center justify-center sm:h-[32rem] sm:w-[36rem] lg:h-[34rem]"
             key={item.id}
           >
             <PinContainer title={getHost(item.link)} href={item.link}>
@@ -39,7 +39,7 @@ const RecentProjects = () => {
                 <img
                   src={item.img}
                   alt={item.title}
-                  className="absolute bottom-0 z-10"
+                  className="absolute bottom-0 z-10 h-full w-full object-contain"
                 />
               </div>
 
