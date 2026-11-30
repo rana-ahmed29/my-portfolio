@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b0f4a"/>
+      <stop offset="0.55" stop-color="#2a1673"/>
+      <stop offset="1" stop-color="#000319"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cbacf9"/>
+      <stop offset="1" stop-color="#6d4bd8"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+  </defs>
+  <rect width="1200" height="1000" fill="url(#bg)"/>
+  <circle cx="900" cy="250" r="220" fill="#7b5cf0" opacity="0.45" filter="url(#blur)"/>
+  <circle cx="250" cy="650" r="200" fill="#cbacf9" opacity="0.22" filter="url(#blur)"/>
+
+  <!-- browser window -->
+  <g transform="translate(110 130) rotate(-4 490 280)">
+    <rect x="0" y="0" width="980" height="560" rx="26" fill="#0b0d2b" stroke="#cbacf9" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M0 26a26 26 0 0 1 26-26h928a26 26 0 0 1 26 26v50H0z" fill="#12153d"/>
+    <circle cx="44" cy="38" r="9" fill="#ff6b81"/>
+    <circle cx="76" cy="38" r="9" fill="#ffd166"/>
+    <circle cx="108" cy="38" r="9" fill="#5eead4"/>
+    <rect x="160" y="22" width="420" height="32" rx="16" fill="#0b0d2b"/>
+    <text x="184" y="44" fill="#9aa0c8" font-family="monospace" font-size="16">rana-ahmed.dev</text>
+
+    <g font-family="Consolas, Menlo, monospace" font-size="27">
+      <text x="48" y="140" fill="#6b72a8">// portfolio.tsx</text>
+      <text x="48" y="190"><tspan fill="#cbacf9">const</tspan><tspan fill="#e8eaff"> developer </tspan><tspan fill="#cbacf9">=</tspan><tspan fill="#e8eaff"> {</tspan></text>
+      <text x="90" y="238"><tspan fill="#8fb4ff">name</tspan><tspan fill="#e8eaff">: </tspan><tspan fill="#7ee0b5">"Rana Ahmed"</tspan><tspan fill="#e8eaff">,</tspan></text>
+      <text x="90" y="286"><tspan fill="#8fb4ff">role</tspan><tspan fill="#e8eaff">: </tspan><tspan fill="#7ee0b5">"Front-End Developer"</tspan><tspan fill="#e8eaff">,</tspan></text>
+      <text x="90" y="334"><tspan fill="#8fb4ff">stack</tspan><tspan fill="#e8eaff">: [</tspan><tspan fill="#7ee0b5">"React"</tspan><tspan fill="#e8eaff">, </tspan><tspan fill="#7ee0b5">"Next.js"</tspan><tspan fill="#e8eaff">,</tspan></text>
+      <text x="170" y="382"><tspan fill="#7ee0b5">"TypeScript"</tspan><tspan fill="#e8eaff">, </tspan><tspan fill="#7ee0b5">"WordPress"</tspan><tspan fill="#e8eaff">, </tspan><tspan fill="#7ee0b5">"Shopify"</tspan><tspan fill="#e8eaff">],</tspan></text>
+      <text x="90" y="430"><tspan fill="#8fb4ff">available</tspan><tspan fill="#e8eaff">: </tspan><tspan fill="#ffd166">true</tspan></text>
+      <text x="48" y="478" fill="#e8eaff">};</text>
+    </g>
+    <rect x="48" y="500" width="14" height="30" fill="#cbacf9"/>
+  </g>
+
+  <!-- floating chips -->
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="30">
+    <g transform="translate(790 70)">
+      <rect width="230" height="76" rx="38" fill="#0b0d2b" stroke="url(#glow)" stroke-width="3"/>
+      <text x="115" y="49" text-anchor="middle" fill="#cbacf9">React</text>
+    </g>
+    <g transform="translate(60 40)">
+      <rect width="230" height="76" rx="38" fill="#0b0d2b" stroke="url(#glow)" stroke-width="3"/>
+      <text x="115" y="49" text-anchor="middle" fill="#cbacf9">Shopify</text>
+    </g>
+    <g transform="translate(70 760)">
+      <rect width="250" height="76" rx="38" fill="#0b0d2b" stroke="url(#glow)" stroke-width="3"/>
+      <text x="125" y="49" text-anchor="middle" fill="#cbacf9">Next.js</text>
+    </g>
+    <g transform="translate(900 740)">
+      <rect width="250" height="76" rx="38" fill="#0b0d2b" stroke="url(#glow)" stroke-width="3"/>
+      <text x="125" y="49" text-anchor="middle" fill="#cbacf9">WordPress</text>
+    </g>
+  </g>
+</svg>
