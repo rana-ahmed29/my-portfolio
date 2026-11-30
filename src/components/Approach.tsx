@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { CanvasRevealEffect } from "./ui/CanvasRevealEffect";
 
 // true only on devices with a real mouse (desktop/laptop).
-// Checked at event time, so no state or effect is needed.
 const hasHover = () =>
   typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches;
 
@@ -104,13 +103,28 @@ const Card = ({
   fallbackClassName?: string;
 }) => {
   const [hovered, setHovered] = React.useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  // Touch devices: the card in the middle of the screen opens
+  // automatically while scrolling, and the others close.
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || hasHover()) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setHovered(entry.isIntersecting),
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div
+      ref={ref}
       data-active={hovered}
       onMouseEnter={() => hasHover() && setHovered(true)}
       onMouseLeave={() => hasHover() && setHovered(false)}
-      onClick={() => !hasHover() && setHovered((v) => !v)}
       className="group/canvas-card relative mx-auto flex min-h-[24rem] w-full max-w-sm items-center justify-center rounded-3xl border border-white/20 p-6 lg:h-140"
       style={{ background: "rgb(4,7,29)" }}
     >
@@ -125,6 +139,7 @@ const Card = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
             className="absolute inset-0 h-full w-full"
           >
             <CanvasBoundary fallbackClassName={fallbackClassName}>
