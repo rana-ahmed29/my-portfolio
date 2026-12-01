@@ -4,10 +4,6 @@ import { AnimatePresence, motion } from "motion/react";
 
 import { CanvasRevealEffect } from "./ui/CanvasRevealEffect";
 
-// true only on devices with a real mouse (desktop/laptop).
-const hasHover = () =>
-  typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches;
-
 // Stops a WebGL failure from crashing the whole page.
 // If the canvas fails, it shows a plain colored background instead.
 class CanvasBoundary extends React.Component<
@@ -35,6 +31,30 @@ class CanvasBoundary extends React.Component<
     return this.props.children;
   }
 }
+
+// Light background for touch devices: no WebGL, just CSS.
+const LightBackground = ({ className }: { className?: string }) => (
+  <div
+    className={`h-full w-full rounded-3xl ${className ?? ""}`}
+    style={{
+      backgroundImage:
+        "radial-gradient(rgba(255,255,255,0.35) 1.5px, transparent 1.5px)",
+      backgroundSize: "16px 16px",
+    }}
+  />
+);
+
+// true only on devices with a real mouse (desktop/laptop)
+const subscribeHover = (callback: () => void) => {
+  const mq = window.matchMedia("(hover: hover)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+};
+const getHover = () => window.matchMedia("(hover: hover)").matches;
+const getServerHover = () => false;
+
+const useCanHover = () =>
+  React.useSyncExternalStore(subscribeHover, getHover, getServerHover);
 
 const Approach = () => {
   return (
@@ -103,13 +123,14 @@ const Card = ({
   fallbackClassName?: string;
 }) => {
   const [hovered, setHovered] = React.useState(false);
+  const canHover = useCanHover();
   const ref = React.useRef<HTMLDivElement>(null);
 
   // Touch devices: the card in the middle of the screen opens
   // automatically while scrolling, and the others close.
   React.useEffect(() => {
     const el = ref.current;
-    if (!el || hasHover()) return;
+    if (!el || canHover) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => setHovered(entry.isIntersecting),
@@ -117,14 +138,14 @@ const Card = ({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [canHover]);
 
   return (
     <div
       ref={ref}
       data-active={hovered}
-      onMouseEnter={() => hasHover() && setHovered(true)}
-      onMouseLeave={() => hasHover() && setHovered(false)}
+      onMouseEnter={() => canHover && setHovered(true)}
+      onMouseLeave={() => canHover && setHovered(false)}
       className="group/canvas-card relative mx-auto flex min-h-[24rem] w-full max-w-sm items-center justify-center rounded-3xl border border-white/20 p-6 lg:h-140"
       style={{ background: "rgb(4,7,29)" }}
     >
@@ -142,9 +163,13 @@ const Card = ({
             transition={{ duration: 0.3 }}
             className="absolute inset-0 h-full w-full"
           >
-            <CanvasBoundary fallbackClassName={fallbackClassName}>
-              {children}
-            </CanvasBoundary>
+            {canHover ? (
+              <CanvasBoundary fallbackClassName={fallbackClassName}>
+                {children}
+              </CanvasBoundary>
+            ) : (
+              <LightBackground className={fallbackClassName} />
+            )}
           </motion.div>
         )}
       </AnimatePresence>
